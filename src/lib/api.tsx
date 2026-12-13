@@ -20,7 +20,7 @@ interface CloudinaryResource {
 }
 
 cloudinary.config({
-  cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET,
   secure: true,
@@ -31,19 +31,7 @@ async function getCloudinaryProducts(
   page: number,
   perPage: number
 ): Promise<Product[] | null> {
-  const cloudName =
-    process.env.CLOUDINARY_CLOUD_NAME || process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
-  const apiKey = process.env.CLOUDINARY_API_KEY
-  const apiSecret = process.env.CLOUDINARY_API_SECRET
 
-  if (!cloudName || !apiKey || !apiSecret) return null
-
-  cloudinary.config({
-    cloud_name: cloudName,
-    api_key: apiKey,
-    api_secret: apiSecret,
-    secure: true,
-  })
 
   try {
     const assetFolder = process.env.CLOUDINARY_ASSET_FOLDER
