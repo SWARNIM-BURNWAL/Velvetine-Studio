@@ -78,14 +78,14 @@ export default function NavBar() {
 
       {menuOpen && (
         <div
-          className="pointer-events-auto fixed inset-x-0 bottom-0 top-16 z-[60] bg-foreground/20 backdrop-blur-[2px]"
+          className="pointer-events-auto fixed inset-x-0 bottom-0 top-16 z-60 bg-foreground/20 backdrop-blur-[2px]"
           onClick={closeMenu}
         >
           <div
             id="site-menu"
             role="dialog"
             aria-label="Site menu"
-            className="relative z-[61] ml-auto h-[calc(100svh-4rem)] max-h-[calc(100svh-4rem)] w-full max-w-md touch-pan-y overflow-y-auto border-l border-border bg-background p-6 shadow-2xl sm:p-8 md:h-auto md:max-h-[calc(100svh-4rem)] md:rounded-bl-2xl"
+            className="relative z-61 ml-auto h-[calc(100svh-4rem)] max-h-[calc(100svh-4rem)] w-full max-w-md touch-pan-y overflow-y-auto border-l border-border bg-background p-6 shadow-2xl sm:p-8 md:h-auto md:max-h-[calc(100svh-4rem)] md:rounded-bl-2xl"
             onPointerDown={(event) => event.stopPropagation()}
             onClick={(event) => event.stopPropagation()}
           >
@@ -152,7 +152,7 @@ export default function NavBar() {
 
       {signInOpen && (
         <div
-          className="fixed inset-0 z-[80] grid place-items-center bg-foreground/30 p-5 backdrop-blur-sm"
+          className="fixed inset-0 z-80 grid place-items-center bg-foreground/30 p-5 backdrop-blur-sm"
           onClick={() => setSignInOpen(false)}
         >
           <div

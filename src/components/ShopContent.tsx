@@ -3,6 +3,7 @@
 import gsap from 'gsap'
 import Link from 'next/link'
 import Image from 'next/image'
+import { CldImage } from 'next-cloudinary'
 import { useGSAP } from '@gsap/react'
 import { Button } from '@base-ui/react'
 import { useEffect, useRef, useState } from 'react'
@@ -94,6 +95,9 @@ export default function ShopContent({ products, currentPage, category }: ShopCon
   return (
     <div className="min-h-screen bg-background text-foreground">
       <main>
+
+        {/*  Top section with title and description */}
+
         <section className=" px-5 sm:px-8 lg:py-12">
           <div className="mx-auto max-w-7xl">
             <Link
@@ -119,11 +123,14 @@ export default function ShopContent({ products, currentPage, category }: ShopCon
           </div>
         </section>
 
+        {/*  Product gallery section with filters and pagination */}
+
         <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
           <div className="flex flex-wrap items-center justify-between gap-5 border-b border-border pb-5">
             <p className="text-sm text-muted-foreground">
               {visibleProducts.length} objects in this edit
             </p>
+            {/*  Filter buttons */}
             <div
               className="flex flex-wrap gap-1 rounded-xl bg-muted p-1"
               aria-label="Filter products"
@@ -142,6 +149,8 @@ export default function ShopContent({ products, currentPage, category }: ShopCon
             </div>
           </div>
 
+          
+
           <div
             ref={galleryRef}
             className="mt-8 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
@@ -157,14 +166,15 @@ export default function ShopContent({ products, currentPage, category }: ShopCon
                 onMouseLeave={(event) => animateProduct(event.currentTarget, 1)}
               >
                 <div className="relative aspect-[.88] overflow-hidden rounded-2xl bg-muted">
-                  <Image
-                    src={product.image}
-                    alt={product.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    unoptimized
-                    className="object-cover"
-                  />
+                  
+                    <CldImage
+                      src={product.image}
+                      alt={product.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+               
                   <span className="absolute left-4 top-4 rounded-full border border-white/30 bg-black/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur">
                     {product.category}
                   </span>
@@ -260,12 +270,12 @@ export default function ShopContent({ products, currentPage, category }: ShopCon
               <X className="size-4" />
             </button>
             <div className="relative min-h-72 bg-muted md:min-h-[34rem]">
-              <Image
+              <CldImage
                 src={activeProduct.image}
                 alt={activeProduct.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 55vw"
-                unoptimized
+                
                 className="object-cover"
               />
             </div>
