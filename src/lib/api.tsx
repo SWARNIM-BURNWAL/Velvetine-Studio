@@ -46,7 +46,7 @@ async function getCloudinaryProducts(
   })
 
   try {
-    const assetFolder = 'Mosiac/village series'
+    const assetFolder = process.env.CLOUDINARY_ASSET_FOLDER
     const results = await cloudinary.search
       .expression(`asset_folder:"${assetFolder}"`)
       .max_results(500)
