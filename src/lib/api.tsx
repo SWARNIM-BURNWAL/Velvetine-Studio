@@ -30,7 +30,7 @@ async function getCloudinaryProducts(
   filter: Filter,
   page: number,
   perPage: number
-): Promise<Product[] | null> {
+): Promise<Product[] | string> {
 
 
   try {
@@ -62,7 +62,7 @@ async function getCloudinaryProducts(
       '[Cloudinary] asset search failed:',
       error instanceof Error ? error.message : error
     )
-    return null
+    return 'Failed to fetch products'
   }
 }
 

@@ -25,7 +25,7 @@ gsap.registerPlugin(useGSAP)
 const filters: Filter[] = ['All', 'Vessels', 'Trays', 'Gifts']
 
 type ShopContentProps = {
-  products: Product[]
+  products: Product[] | string
   currentPage: number
   category: Filter
 }
@@ -37,8 +37,12 @@ export default function ShopContent({ products, currentPage, category }: ShopCon
   const lightboxRef = useRef<HTMLDivElement>(null)
   const lightboxCardRef = useRef<HTMLDivElement>(null)
 
+  const productList: Product[] = Array.isArray(products) ? products : []
+
   const visibleProducts =
-    filter === 'All' ? products : products.filter((product) => product.category === filter)
+    filter === 'All' ? productList : productList.filter((product) => product.category === filter)
+
+  const errorMessage = typeof products === 'string' ? products : null
 
   useGSAP(
     () => {
@@ -95,7 +99,6 @@ export default function ShopContent({ products, currentPage, category }: ShopCon
   return (
     <div className="min-h-screen bg-background text-foreground">
       <main>
-
         {/*  Top section with title and description */}
 
         <section className=" px-5 sm:px-8 lg:py-12">
@@ -149,24 +152,35 @@ export default function ShopContent({ products, currentPage, category }: ShopCon
             </div>
           </div>
 
-          
-
           <div
             ref={galleryRef}
             className="mt-8 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {visibleProducts.map((product) => (
-              <Button
-                key={product.id}
+            {errorMessage ? (
+              <div className="col-span-full flex min-h-60 flex-col items-center justify-center text-center">
+                <h2 className="text-xl font-semibold text-destructive">Something went wrong!</h2>
 
-                data-gallery-card
-                className="group text-left"
-                onClick={() => setActiveProduct(product)}
-                onMouseEnter={(event) => animateProduct(event.currentTarget, 1.05)}
-                onMouseLeave={(event) => animateProduct(event.currentTarget, 1)}
-              >
-                <div className="relative aspect-[.88] overflow-hidden rounded-2xl bg-muted">
-                  
+                <p className="mt-2 text-sm text-muted-foreground">{errorMessage}</p>
+
+                <button
+                  onClick={() => window.location.reload()}
+                  className="mt-5 rounded-lg bg-primary px-5 py-2.5 text-sm text-primary-foreground transition-opacity hover:opacity-80"
+                >
+                  Try Again
+                </button>
+              </div>
+            ) : (
+              visibleProducts.map((product) => (
+                <Button
+                  key={product.id}
+
+                  data-gallery-card
+                  className="group text-left"
+                  onClick={() => setActiveProduct(product)}
+                  onMouseEnter={(event) => animateProduct(event.currentTarget, 1.05)}
+                  onMouseLeave={(event) => animateProduct(event.currentTarget, 1)}
+                >
+                  <div className="relative aspect-[.88] overflow-hidden rounded-2xl bg-muted">
                     <CldImage
                       src={product.image}
                       alt={product.title}
@@ -174,23 +188,24 @@ export default function ShopContent({ products, currentPage, category }: ShopCon
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover"
                     />
-               
-                  <span className="absolute left-4 top-4 rounded-full border border-white/30 bg-black/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur">
-                    {product.category}
-                  </span>
-                  <span className="absolute bottom-4 right-4 grid size-10 place-items-center rounded-full bg-background/90 text-foreground opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
-                    <ArrowUpRight className="size-4" />
-                  </span>
-                </div>
-                <div className="mt-4 flex items-start justify-between gap-4">
-                  <div>
-                    <h2 className="font-medium tracking-tight">{product.title}</h2>
-                    <p className="mt-1 text-sm text-muted-foreground">{product.material}</p>
+
+                    <span className="absolute left-4 top-4 rounded-full border border-white/30 bg-black/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur">
+                      {product.category}
+                    </span>
+                    <span className="absolute bottom-4 right-4 grid size-10 place-items-center rounded-full bg-background/90 text-foreground opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
+                      <ArrowUpRight className="size-4" />
+                    </span>
                   </div>
-                  <span className="text-sm font-medium">{product.price}</span>
-                </div>
-              </Button>
-            ))}
+                  <div className="mt-4 flex items-start justify-between gap-4">
+                    <div>
+                      <h2 className="font-medium tracking-tight">{product.title}</h2>
+                      <p className="mt-1 text-sm text-muted-foreground">{product.material}</p>
+                    </div>
+                    <span className="text-sm font-medium">{product.price}</span>
+                  </div>
+                </Button>
+              ))
+            )}
           </div>
 
           <Pagination
@@ -275,7 +290,7 @@ export default function ShopContent({ products, currentPage, category }: ShopCon
                 alt={activeProduct.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 55vw"
-                
+
                 className="object-cover"
               />
             </div>
